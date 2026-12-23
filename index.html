@@ -16,8 +16,10 @@
     font: 15px/1.4 "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
   html:not(.js) .stage { display: none; }
   html.js #static { display: none; }
-  .stage { margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column;
-    padding: 8px 16px 8px; gap: 8px; }
+  .stage { margin: 0 auto; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column;
+    padding: 8px 16px 6px; gap: 6px; }
+  .stage > header, .stage > .caption, .stage > .controls { flex: none; }
+  .stage > header { order: 0; } .stage > .caption { order: 1; } .stage > main { order: 2; } .stage > .controls { order: 3; }
   header { order: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   h1 { font-size: 18px; margin: 0; font-weight: 600; letter-spacing: .2px; }
   h1 small { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
@@ -28,26 +30,29 @@
   .steps li.done button { color: var(--text); }
   .steps li.active button { color: #111; background: var(--accent); border-color: var(--accent); }
   .steps li.active button .n { color: #111; }
-  main { display: contents; }
-  .caption { order: 1; } .shotpane { order: 2; } .controls { order: 3; } .diagpane { order: 4; } footer { order: 5; }
-  .shotpane { width: 100%; }
-  .shotpane > .label { order: 2; border-bottom: 0; border-top: 1px solid var(--line); }
-  .diagpane { width: 100%; }
+  main { flex: 1 1 auto; min-height: 0; display: flex; }
+  .shotarea { flex: 1 1 auto; min-width: 0; min-height: 0; container-type: size;
+    display: flex; align-items: center; justify-content: center; }
+  .shotbox { position: relative; width: min(100cqw, 100cqh * 1456 / 818); aspect-ratio: 1456 / 818;
+    border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .diagpane { position: absolute; top: 0; right: 0; bottom: 0; width: max(40%, 420px); max-width: 100%; z-index: 2;
+    background: rgba(15, 20, 25, .9); border: 0; border-left: 1px solid var(--line); border-radius: 0; }
   body.nodiag .diagpane { display: none; }
+  .diagpane .label button { all: unset; cursor: pointer; color: var(--text); padding: 0 4px; margin-left: 8px; }
   .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
     display: flex; flex-direction: column; min-height: 0; }
   .pane > .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
     padding: 8px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
-  .shot { position: relative; background: #0b0f14; cursor: zoom-in; }
-  .shot img { display: block; width: 100%; height: auto; image-rendering: auto; animation: fadein .5s ease; }
-  .shot .ph { width: 100%; aspect-ratio: 1456 / 818; border: 2px dashed #3a4654; border-radius: 8px;
+  .shot { position: absolute; inset: 0; background: #0b0f14; cursor: zoom-in; }
+  .shot img { display: block; width: 100%; height: 100%; image-rendering: auto; animation: fadein .5s ease; }
+  .shot .ph { width: 100%; height: 100%; border: 2px dashed #3a4654; border-radius: 8px;
     background: repeating-linear-gradient(45deg, #222b35 0 14px, #1e2630 14px 28px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; color: #9aa7b4; gap: 6px;
     text-align: center; padding: 20px; }
   .shot .ph b { font-size: 18px; color: #c8d2dc; }
   .shot .ph code { font-size: 13px; }
-  .diagram { padding: 6px; }
-  .diagram svg { width: 100%; height: auto; max-height: calc(100vh - 60px); display: block; }
+  .diagram { flex: 1 1 auto; min-height: 0; padding: 6px; }
+  .diagram svg { width: 100%; height: 100%; display: block; }
   .caption { min-height: 0; font-size: 16px; padding: 6px 12px; background: var(--panel2);
     border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; gap: 12px; }
   .caption .cnote { margin-left: auto; flex: none; max-width: 34%; color: #111; background: var(--accent2);
@@ -57,8 +62,15 @@
   .controls { display: flex; align-items: center; gap: 10px; }
   .controls button { all: unset; cursor: pointer; width: 34px; height: 30px; border-radius: 6px; display: grid;
     place-items: center; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 14px; }
-  .controls button:hover { border-color: var(--accent); }
+  .controls button:hover, .controls button.on { border-color: var(--accent); }
   .controls button.wide { width: auto; padding: 0 10px; font-size: 13px; }
+  .controls .hint, .controls .shotname { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  body:not(.nodiag) .controls .hint { display: none; }
+  .controls footer { font-size: 11px; padding: 0; white-space: nowrap; }
+  @media (max-width: 1500px) { .controls .shotname { display: none; } }
+  @media (max-width: 1300px) { .controls footer { display: none; } }
+  @media (max-width: 1800px) { h1 small { display: none; } }
+  @media (max-width: 1400px) { h1 { font-size: 16px; } .steps { gap: 4px; } .steps li button { padding: 4px 8px; font-size: 12px; } }
   .zoom { position: fixed; inset: 0; z-index: 10; overflow: auto; background: #05080c;
     text-align: center; cursor: zoom-out; padding: 34px 0 20px; }
   .zoom[hidden] { display: none; }
@@ -99,7 +111,7 @@
   body.still *, body.still svg * { animation: none !important; transition: none !important; }
 </style>
 </head>
-<body>
+<body class="nodiag">
 <div class="stage">
   <header>
     <h1>Deploying and running an application: RobiL App and RobiL Sim<small>example: simpleintersection_app, four simulated cars, simulation only</small></h1>
@@ -107,12 +119,10 @@
   </header>
 
   <main>
-    <section class="pane shotpane">
-      <div class="label"><span>The real page: RobiL App</span><span><span id="shotname"></span> · click to zoom</span></div>
-      <div class="shot" id="shot"></div>
-    </section>
+    <div class="shotarea"><div class="shotbox">
+      <div class="shot" id="shot" title="The real page, RobiL App: click to zoom"></div>
     <section class="pane diagpane">
-      <div class="label"><span>What happens inside (drawn)</span><span id="modelabel">Multiple machine mode</span></div>
+      <div class="label"><span>What happens inside (drawn)</span><span><span id="modelabel">Multiple machine mode</span><button id="diagclose" title="Close (Esc or D)">✕</button></span></div>
       <div class="diagram" id="diagram">
 <svg id="internals" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" class="focus">
   <defs>
@@ -264,6 +274,7 @@
 </svg>
       </div>
     </section>
+    </div></div>
   </main>
 
   <div class="caption"><span class="tag" id="captag">1</span><span id="caption"></span><span class="cnote" id="cnote"></span></div>
@@ -273,10 +284,12 @@
     <button id="next" title="Next (→)">▶▶</button>
     <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
     <span class="time" id="time"></span>
-    <button id="diagbtn" class="wide" title="Show or hide the diagram (D)">Hide diagram</button>
+    <button id="diagbtn" class="wide" title="What happens inside (D)">Internals</button>
+    <span class="hint">press D or Internals to see what happens inside</span>
+    <span class="shotname"><span id="shotname"></span> · click to zoom</span>
+    <footer>RobiL App and RobiL Sim, state of December 2026</footer>
   </div>
   <div class="zoom" id="zoom" hidden><div class="zhint">100% or screen width, whichever is larger · scroll to move · click or Esc to close</div><img id="zoomimg" alt=""></div>
-  <footer>RobiL App and RobiL Sim, state of December 2026</footer>
 </div>
 
 <script>
@@ -478,11 +491,13 @@ $('shot').onclick = openZoom;
 $('zoom').onclick = closeZoom;
 function setDiagram(show) {
   document.body.classList.toggle('nodiag', !show);
-  $('diagbtn').textContent = show ? 'Hide diagram' : 'Show diagram';
+  $('diagbtn').classList.toggle('on', show);
 }
+$('diagclose').onclick = () => setDiagram(false);
 $('diagbtn').onclick = () => setDiagram(document.body.classList.contains('nodiag'));
 document.addEventListener('keydown', e => {
   if (!$('zoom').hidden) { if (e.key === 'Escape') closeZoom(); return; }
+  if (e.key === 'Escape') { setDiagram(false); return; }
   if (e.key === 'd' || e.key === 'D') setDiagram(document.body.classList.contains('nodiag'));
   else if (e.key === 'ArrowLeft') go(idx - 1);
   else if (e.key === 'ArrowRight') go(idx + 1);
@@ -493,7 +508,7 @@ const opts = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean
 if (opts.mode && MODE[opts.mode]) mode = opts.mode;
 if ('still' in opts) document.body.classList.add('still');
 var sub = opts.sub !== undefined ? parseInt(opts.sub, 10) : null;
-if ('nodiag' in opts) setDiagram(false);
+if ('internals' in opts || new URLSearchParams(location.search).get('internals') === '1') setDiagram(true);
 document.addEventListener('DOMContentLoaded', () => {
 applyMode(); buildSteps();
 if (opts.frame) { setPlaying(false); go(parseInt(opts.frame, 10) - 1); } else go(0);
