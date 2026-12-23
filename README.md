@@ -1,0 +1,25 @@
+# RobiL: deploying and running an application
+
+**Watch it here:** https://armo1354.github.io/robil-demo/. Step through it frame by frame, or let it play.
+
+This 90-second explainer shows one application being deployed and run on RobiL: simpleintersection_app, with four simulated nanocars at an intersection in Gazebo.
+
+- **Left:** real screenshots of RobiL App's web page, taken during one run in December 2026. Host names, IP addresses and user names are blurred.
+- **Right:** a diagram of what happens inside at each step. RobiL App asks the RobiL Sim daemon to:
+  - start the servers;
+  - build and deploy the application;
+  - run it, so that MATLAB plans and the cars drive the plan;
+  - stop and undeploy it.
+
+The steps:
+1. Setup.
+2. Start the servers.
+3. Deploy, including the build.
+4. Run: MATLAB plans, then the cars drive.
+5. Monitor and the ROS graph.
+6. Stop and undeploy.
+7. Stop the servers.
+
+**What it is:** RobiL App and RobiL Sim as they are in December 2026. The run used simulated robots only. The cars-driving frames come from a later run of the same application and config. RobiL also supports real robots, and other features are in development; they aren't shown here.
+
+**Rights:** © 2026 University of Sussex and SVeCLab. All rights reserved. This repository holds only this demonstration page; it contains no RobiL source code. No licence is granted to copy or reuse the material.
