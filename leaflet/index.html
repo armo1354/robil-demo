@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RobiL: Robot-in-the-Loop — leaflet (A4, two-sided)</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  :root { --navy: #0b1a2e; --navy2: #12263f; --ink: #1b2533; --muted: #556273;
+          --orange: #f26b1d; --orange2: #ff9a3c; --teal: #18b8a6; --paper: #f6f4ef; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; background: var(--paper);
+          display: flex; flex-direction: column; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  b { font-weight: 700; color: var(--ink); }
+  .kicker { font-size: 2.7mm; font-weight: 800; letter-spacing: .4mm; text-transform: uppercase; color: var(--orange); }
+  h2 { font-size: 6mm; line-height: 1.15; font-weight: 800; color: var(--navy); margin-top: 1.2mm; }
+  .dev { display: inline-block; font-size: 2.1mm; font-weight: 700; color: #8a4b12; background: #fde6d3;
+         border-radius: 1mm; padding: 0 1.2mm; white-space: nowrap; }
+
+  /* Front */
+  .hero { background: radial-gradient(140% 90% at 85% 0%, #1d3b63 0%, var(--navy) 55%); color: #fff; padding: 10mm 13mm 0; }
+  .topline { display: flex; justify-content: space-between; font-size: 2.8mm; letter-spacing: .2mm; color: #9fb3cc; }
+  .topline b { color: #fff; } .topline .web { color: var(--orange2); font-weight: 700; }
+  .brand { margin-top: 6mm; display: flex; align-items: baseline; gap: 4mm; }
+  .brand h1 { font-size: 21mm; line-height: .9; font-weight: 800; letter-spacing: -.8mm; }
+  .brand h1 span { color: var(--orange); }
+  .brand .sub { font-size: 5mm; font-weight: 300; color: #c9d6e6; }
+  .tagline { margin-top: 4mm; font-size: 8mm; line-height: 1.12; font-weight: 700; }
+  .tagline em { font-style: normal; color: var(--orange2); }
+  .lede { margin-top: 3mm; font-size: 3.6mm; line-height: 1.45; color: #c9d6e6; }
+  .visual { margin-top: 6mm; display: grid; grid-template-columns: 1fr 18mm 1fr; align-items: center; margin-bottom: -18mm; position: relative; }
+  .shot { border-radius: 3mm; overflow: hidden; box-shadow: 0 3mm 8mm rgba(0,0,0,.4); border: .4mm solid rgba(255,255,255,.15); position: relative; background: #fff; }
+  .shot img { display: block; width: 100%; height: 38mm; object-fit: cover; }
+  .shot .label { position: absolute; left: 2mm; top: 2mm; background: rgba(11,26,46,.85); color: #fff; font-size: 2.4mm;
+                 font-weight: 700; padding: .8mm 2mm; border-radius: 1mm; text-transform: uppercase; letter-spacing: .15mm; }
+  .shot.real .label { background: var(--orange); }
+  .bridge { text-align: center; }
+  .bridge .arrow { width: 12mm; height: 12mm; margin: 0 auto; border-radius: 50%; background: var(--orange);
+                   display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5mm rgba(242,107,29,.25); }
+  .bridge .arrow svg { width: 7mm; height: 7mm; }
+  .bridge p { margin: 1.5mm 1mm 0; font-size: 2.2mm; font-weight: 800; text-transform: uppercase; color: var(--navy);
+              background: #fff; border-radius: 1mm; padding: .6mm 0; line-height: 1.2; }
+  .front-body { padding: 23mm 13mm 0; flex: 1; display: flex; flex-direction: column; }
+  .feat { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%); border-radius: 3.5mm; padding: 5.5mm 6mm 5mm;
+          color: #fff; border-left: 1.4mm solid var(--orange); }
+  .feat .kicker { color: var(--orange2); } .feat h2 { color: #fff; }
+  .fpoint { margin-top: 4mm; display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; }
+  .fpoint .num { width: 8mm; height: 8mm; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800;
+                 font-size: 4mm; display: flex; align-items: center; justify-content: center; }
+  .fpoint h3 { font-size: 3.8mm; line-height: 1.2; font-weight: 800; color: #fff; }
+  .fpoint p { margin-top: 1mm; font-size: 3.05mm; line-height: 1.45; color: #c9d6e6; }
+  .fpoint p b { color: var(--orange2); }
+  .fstats { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .3mm solid rgba(255,255,255,.15); padding-top: 3.5mm; }
+  .fstats .n { display: block; font-size: 6.4mm; font-weight: 800; color: var(--orange2); line-height: 1; }
+  .fstats .t { display: block; margin-top: 1mm; font-size: 2.5mm; line-height: 1.3; color: #c9d6e6; padding-right: 2mm; }
+  .role { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+  .role p { margin-top: 1.5mm; font-size: 3.1mm; line-height: 1.45; color: var(--muted); }
+  .chips { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .chips span { font-size: 2.6mm; font-weight: 700; padding: .9mm 2.2mm; border-radius: 5mm; background: #fff; border: .3mm solid #d5dbe3; color: var(--navy); }
+  .chips span.ai { background: #fde6d3; border-color: #f6d0b3; color: #8a4b12; }
+  .front-foot { margin-top: auto; padding: 4mm 13mm; background: var(--orange); color: #fff; font-size: 3.2mm;
+                display: flex; justify-content: space-between; align-items: center; }
+  .front-foot b { color: #fff; }
+
+  /* Back */
+  .back-top { padding: 10mm 13mm 0; }
+  .caps { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .cap { background: #fff; border-radius: 2.5mm; padding: 3.5mm 4mm; border-top: .9mm solid var(--orange); box-shadow: 0 .8mm 2.5mm rgba(11,26,46,.07); }
+  .cap.t { border-top-color: var(--teal); }
+  .cap h3 { font-size: 3.6mm; color: var(--navy); font-weight: 800; }
+  .cap p { margin-top: 1.2mm; font-size: 2.85mm; line-height: 1.42; color: var(--muted); }
+  .two { padding: 10mm 13mm 0; }
+  .steps { margin-top: 3mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  .step { display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; padding: 2.2mm 0; border-bottom: .3mm dashed #d5dbe3; }
+  .step:nth-last-child(-n+2) { border-bottom: 0; }
+  .step .ph { font-size: 2.8mm; font-weight: 800; color: #fff; background: var(--navy); border-radius: 1.2mm; padding: 1mm 1.6mm; text-align: center; align-self: start; }
+  .step.fat .ph { background: var(--orange); }
+  .step p { font-size: 2.85mm; line-height: 1.42; color: var(--muted); }
+  .offer { padding: 10mm 13mm 0; }
+  .offers { margin-top: 3mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .offers div { border-left: 1mm solid var(--orange); padding: .5mm 0 .5mm 3mm; }
+  .offers h4 { font-size: 3.4mm; color: var(--navy); font-weight: 800; }
+  .offers p { margin-top: 1mm; font-size: 2.8mm; line-height: 1.4; color: var(--muted); }
+  .notes { padding: 5mm 13mm 5mm; font-size: 2.35mm; line-height: 1.45; color: #7a8594; }
+  .notes b { color: #5b6878; }
+  .cta { margin-top: auto; background: var(--orange); color: #fff; padding: 6mm 13mm; display: grid;
+         grid-template-columns: 1fr auto auto auto; gap: 5mm; align-items: center; }
+  .cta h3 { font-size: 6.4mm; font-weight: 800; line-height: 1.05; }
+  .cta p { margin-top: 1.6mm; font-size: 3.2mm; line-height: 1.45; color: #fff3ea; }
+  .cta p b { color: #fff; }
+  .cta p.small { font-size: 2.2mm; color: #ffe1cc; margin-top: 2mm; }
+  .qr { background: #fff; border-radius: 1.8mm; padding: 1.6mm; text-align: center; width: 24mm; }
+  .qr img { width: 20.8mm; height: 20.8mm; display: block; }
+  .qr span { display: block; margin-top: .8mm; font-size: 2.1mm; font-weight: 800; color: var(--navy); text-transform: uppercase; }
+</style>
+
+<style>
+  /* Web copy: let the page grow and scroll */
+  html, body { height: auto !important; }
+  .poster, .page { height: auto !important; min-height: 0; overflow: visible !important; }
+  body { background: #e9e6df; }
+  .poster, .page { margin: 0 auto; }
+  .shot video { display: block; width: 100%; object-fit: cover; }
+  a { color: #f26b1d; }
+</style>
+</head>
+<body>
+
+<!-- FRONT -->
+<div class="page">
+  <section class="hero">
+    <div class="topline"><span><b>SVeCLab</b> · SMART VEHICLES CONTROL LABORATORY</span><span>UNIVERSITY OF SUSSEX · <span class="web">www.sveclab.com</span></span></div>
+    <div class="brand"><h1>Robi<span>L</span></h1><div class="sub">Robot-in-the-Loop</div></div>
+    <div class="tagline">Write the algorithm once.<br><em>Run it in simulation or on real robots.</em></div>
+    <p class="lede">RobiL takes a ROS application from simulation to real scaled vehicles with the same servers and the same
+      tools, and it is made for developing robot software with AI: fast in simulation, checked against reality.</p>
+    <div class="visual">
+      <div class="shot"><img src="../media/sim.jpg" alt="Four simulated cars at an intersection in Gazebo"><span class="label">Simulation · Gazebo</span></div>
+      <div class="bridge"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></div><p>Same<br>API</p></div>
+      <div class="shot real"><video src="../media/real-robots.mp4" poster="../media/real.jpg" autoplay muted loop playsinline style="height:38mm" aria-label="Scaled robot cars driving on the lab's test track (no sound)"></video><span class="label">Real robots · in the lab</span></div>
+    </div>
+  </section>
+
+  <section class="front-body">
+    <div class="feat">
+      <div class="kicker">Made for AI-assisted development</div>
+      <h2>Let AI build robot software, and check it against reality</h2>
+      <div class="fpoint"><div class="num">1</div><div><h3>AI iterates in simulation, people approve the real runs</h3>
+        <p>The same code and configuration run in real-time simulation and on the robots. AI agents can iterate and verify
+        at scale in simulation: one multi-robot application ran <b>34 simulated runs of 4 scenarios in a day</b>, before any
+        robot moved. A person approves each real run and compares the measured results. AI coding tools alone can't check
+        robot code against reality: RobiL closes that loop.</p></div></div>
+      <div class="fpoint"><div class="num">2</div><div><h3>Human control through recorded rules</h3>
+        <p>With our AI-assisted method, written and versioned roles and rules keep about 60 AI sessions consistent and
+        auditable. They stop for a person at the risky points: real robots, publishing, deletions and rule changes. A person
+        approves every rule change at a weekly review.</p></div></div>
+      <div class="fpoint"><div class="num">3</div><div><h3>Knowledge that outlives the code</h3>
+        <p>Requirements, design decisions and bug history are recorded beside the code, and they outlast it. That is why an
+        estimated <b>80–88%</b> of RobiL's ROS 1 code carries over to ROS 2.</p></div></div>
+      <div class="fstats">
+        <div><span class="n">236k</span><span class="t">lines of code written with AI in 8 weeks (Oct–Dec 2026)</span></div>
+        <div><span class="n">44k</span><span class="t">lines in the 3.5 years before, by hand</span></div>
+        <div><span class="n">~270 h</span><span class="t">of the lead researcher's time to steer it</span></div>
+        <div><span class="n">134k</span><span class="t">lines of records: requirements, decisions, bugs</span></div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div><div class="kicker">The human's role shifts</div>
+        <p>People choose the problems, own the requirements, decide between architectures and verify against reality. AI
+        writes most of the code and the records. The scarcest input becomes human direction and judgement.</p></div>
+      <div><div class="kicker">Who does what</div>
+        <div class="chips"><span>Choose the problem</span><span>Own the requirements</span><span>Decide the architecture</span>
+          <span>Approve real runs</span><span class="ai">Write the code</span><span class="ai">Keep the records</span>
+          <span class="ai">Test in simulation</span></div>
+        <p style="margin-top:1.5mm;font-size:2.5mm">White: people. Orange: AI agents.</p></div>
+    </div>
+  </section>
+  <div class="front-foot"><span><b>SVeCLab</b>, University of Sussex</span><span><b>www.sveclab.com</b> · sveclab@sussex.ac.uk</span></div>
+</div>
+
+<!-- BACK -->
+<div class="page">
+  <section class="back-top">
+    <div class="kicker">What RobiL does</div>
+    <h2>From the first idea to real vehicles, without rewriting the algorithm</h2>
+    <div class="caps">
+      <div class="cap"><h3>Single- and multi-agent algorithms</h3><p>Develop and deploy single-robot, centralised and
+        <b>distributed multi-robot</b> controllers, e.g. distributed MPC with robots sharing plans over V2V. Shown: four cars at
+        an intersection, in simulation.</p></div>
+      <div class="cap t"><h3>One API for robots and simulators</h3><p>Every robot, simulated or real, has the same
+        <b>/robil/&lt;robot&gt;/</b> topics, so the algorithm stays the same in simulation and on the real robot (nanocar,
+        QCar, JetBot).</p></div>
+      <div class="cap t"><h3>Gazebo, Isaac Sim and Chrono</h3><p><b>Gazebo</b> (Classic and Harmonic) and <b>NVIDIA Isaac
+        Sim</b> today, with ROS 1 and ROS 2. <b>Project Chrono</b> <span class="dev">in development</span>.</p></div>
+      <div class="cap"><h3>One digital twin, many engines</h3><p>One <b>URDF</b> generates each simulator's robot model
+        (Gazebo today, the others <span class="dev">in development</span>). Surrogates: equation-based today,
+        <b>neural-network</b> models supported.</p></div>
+      <div class="cap"><h3>Indoor localisation, mixed reality tests</h3><p><b>Radar and vision</b> locate
+        real robots indoors. They are <b>mirrored live into the simulator</b>, so real and simulated robots share one scene.</p></div>
+      <div class="cap t"><h3>One web page, workstation to HPC</h3><p>Start, deploy, run and monitor from the browser.
+        Containerised tools (<b>CasADi, IPOPT, acados, MATLAB, RViz, PlotJuggler</b>) on lab machines, one workstation or
+        an <b>HPC</b> cluster.</p></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div><div class="kicker">A process for the AI era</div>
+      <h2 style="font-size:5mm">Decide, prototype, record</h2>
+      <div class="steps">
+        <div class="step"><div class="ph">Inception</div><p>Short: the problem, the users and the first requirements.</p></div>
+        <div class="step fat"><div class="ph">Elaboration</div><p>The longest phase: an executable architecture, with
+          prototypes on real hardware, before the bulk of the code.</p></div>
+        <div class="step"><div class="ph">Construction</div><p>In the same AI sessions as Elaboration, past one architecture
+          gate: a baseline tag plus the recorded architecture decisions.</p></div>
+        <div class="step"><div class="ph">Transition</div><p>Careful: real robots, real users, measured results.</p></div>
+      </div>
+      <p style="margin-top:1.5mm;font-size:2.5mm;color:#7a8594">Phases from the Rational Unified Process (RUP).</p>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="kicker">Work with us</div>
+    <div class="offers">
+      <div><h4>Demonstrations</h4><p>See RobiL run in our lab, in simulation and on the real robots.</p></div>
+      <div><h4>Research partnerships</h4><p>Joint projects on connected and autonomous vehicles, multi-robot coordination and
+        optimal control.</p></div>
+      <div><h4>Set-up and training</h4><p>The same AI-assisted way of working, set up for your group, with training.</p></div>
+    </div>
+  </section>
+
+  <section class="notes"><b>About the figures.</b> Measured from the projects' version history and the AI session records
+    (2026-12-28, accurate to within a few percent). RobiL's own code is 280k lines across 10 repositories, excluding
+    third-party code. The researcher's hours are a lower bound, counted from gaps between messages. Reuse rates for the parts
+    being ported to ROS 2 are estimates. Simulation does not guarantee real-world success: the simulators' fidelity is checked
+    against real runs.</section>
+
+  
+  <section class="videos" style="padding:5.50mm 13.20mm 6.60mm;background:#fff">
+    <div class="kicker">Videos</div>
+    <h2 style="margin-bottom:2.75mm">See it run</h2>
+    <div style="display:grid;grid-template-columns:1fr;gap:4.40mm">
+      <figure style="margin:0">
+        <iframe src="https://armo1354.github.io/robil-demo/" title="Animated explainer: deploying and running a ROS application with RobiL"
+          style="width:100%;aspect-ratio:16/10;border:0;border-radius:1.65mm;box-shadow:0 1mm 4mm rgba(11,26,46,.15)"
+          loading="lazy"></iframe>
+        <figcaption style="font-size:2.42mm;color:#556273;margin-top:1.10mm">The 90-second demo: deploy and run an
+          application with RobiL (simulation). <a href="https://armo1354.github.io/robil-demo/">Open it full size</a>.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <a href="https://www.youtube.com/watch?v=We1EGaeTHK0" title="Watch on YouTube"
+          style="display:block;position:relative;aspect-ratio:16/9;border-radius:1.65mm;overflow:hidden;box-shadow:0 1mm 4mm rgba(11,26,46,.15);background:#000">
+          <img src="https://i.ytimg.com/vi/We1EGaeTHK0/hqdefault.jpg" alt="Robot-in-the-Loop (RobiL) simulator, video on SVeCLab's YouTube channel"
+            style="width:100%;height:100%;object-fit:cover;display:block">
+          <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12.10mm;height:8.25mm;border-radius:2.20mm;background:#e62117;display:flex;align-items:center;justify-content:center">
+            <span style="width:0;height:0;border-left:3.85mm solid #fff;border-top:2.48mm solid transparent;border-bottom:2.48mm solid transparent;margin-left:0.83mm"></span></span>
+        </a>
+        <figcaption style="font-size:2.42mm;color:#556273;margin-top:1.10mm">RobiL on SVeCLab's YouTube channel.
+          <a href="https://www.youtube.com/playlist?list=PL_rEmXIZ5jw46zbLOnLYqVnc9MbEjqj7D">All our videos</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p style="text-align:center;margin:0;padding:3mm;background:#fff;font-size:2.42mm"><a href="robil-leaflet-A4.pdf" download>Download the print version (PDF)</a></p>
+  <section class="cta">
+    <div><h3>See RobiL in action</h3>
+      <p>Watch the 90-second demo and our videos, or book a live demonstration.<br><b>sveclab@sussex.ac.uk</b> · <b>www.sveclab.com</b></p>
+      <p class="small">© 2026 University of Sussex and SVeCLab · Pictures: a RobiL run in Gazebo and the lab track, December 2026</p></div>
+    <div class="qr"><img src="../media/qr-demo.svg" alt="QR code: armo1354.github.io/robil-demo"><span>The demo</span></div>
+    <div class="qr"><img src="../media/qr-videos.svg" alt="QR code: the lab's RobiL videos on YouTube"><span>Our videos</span></div>
+    <div class="qr"><img src="../media/qr-site.svg" alt="QR code: www.sveclab.com"><span>Our site</span></div>
+  </section>
+</div>
+
+</body>
+</html>
