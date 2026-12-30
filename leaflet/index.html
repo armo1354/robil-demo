@@ -5,8 +5,8 @@
 <title>RobiL: Robot-in-the-Loop — leaflet (A4, two-sided)</title>
 <style>
   @page { size: 210mm 297mm; margin: 0; }
-  :root { --navy: #0b1a2e; --navy2: #12263f; --ink: #1b2533; --muted: #556273;
-          --orange: #f26b1d; --orange2: #ff9a3c; --teal: #18b8a6; --paper: #f6f4ef; }
+  :root { --navy: #0b0d12; --navy2: #1b1e25; --ink: #1b2533; --muted: #556273;
+          --orange: #f26b1d; --orange2: #ff9a3c; --teal: #16181d; --paper: #f6f4ef; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Inter", "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; color: var(--ink);
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -20,22 +20,22 @@
          border-radius: 1mm; padding: 0 1.2mm; white-space: nowrap; }
 
   /* Front */
-  .hero { background: radial-gradient(140% 90% at 85% 0%, #1d3b63 0%, var(--navy) 55%); color: #fff; padding: 10mm 13mm 0; }
-  .topline { display: flex; justify-content: space-between; font-size: 2.8mm; letter-spacing: .2mm; color: #9fb3cc; }
+  .hero { background: radial-gradient(140% 90% at 85% 0%, #2e2a27 0%, var(--navy) 55%); color: #fff; padding: 10mm 13mm 0; }
+  .topline { display: flex; justify-content: space-between; font-size: 2.8mm; letter-spacing: .2mm; color: #b4b4b4; }
   .topline b { color: #fff; } .topline .web { color: var(--orange2); font-weight: 700; }
   .brand { margin-top: 6mm; display: flex; align-items: baseline; gap: 4mm; }
   .brand h1 { font-size: 21mm; line-height: .9; font-weight: 800; letter-spacing: -.8mm; }
   .brand h1 span { color: var(--orange); }
-  .brand .sub { font-size: 5mm; font-weight: 300; color: #c9d6e6; }
+  .brand .sub { font-size: 5mm; font-weight: 300; color: #d8d8d8; }
   .tagline { margin-top: 4mm; font-size: 8mm; line-height: 1.12; font-weight: 700; }
   .tagline em { font-style: normal; color: var(--orange2); }
-  .lede { margin-top: 3mm; font-size: 3.6mm; line-height: 1.45; color: #c9d6e6; }
+  .lede { margin-top: 3mm; font-size: 3.6mm; line-height: 1.45; color: #d8d8d8; }
   .visual { margin-top: 6mm; display: grid; grid-template-columns: 1fr 18mm 1fr; align-items: center; margin-bottom: -18mm; position: relative; }
   .shot { border-radius: 3mm; overflow: hidden; box-shadow: 0 3mm 8mm rgba(0,0,0,.4); border: .4mm solid rgba(255,255,255,.15); position: relative; background: #fff; }
   .shot img { display: block; width: 100%; height: 38mm; object-fit: cover; }
-  .shot .label { position: absolute; left: 2mm; top: 2mm; background: rgba(11,26,46,.85); color: #fff; font-size: 2.4mm;
+  .shot .label { position: absolute; left: 2mm; top: 2mm; background: rgba(11,13,18,.85); color: #fff; font-size: 2.4mm;
                  font-weight: 700; padding: .8mm 2mm; border-radius: 1mm; text-transform: uppercase; letter-spacing: .15mm; }
-  .shot.real .label { background: var(--orange); }
+  .shot.real .label { background: var(--orange); top: auto; bottom: 2mm; }
   .bridge { text-align: center; }
   .bridge .arrow { width: 12mm; height: 12mm; margin: 0 auto; border-radius: 50%; background: var(--orange);
                    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5mm rgba(242,107,29,.25); }
@@ -50,11 +50,11 @@
   .fpoint .num { width: 8mm; height: 8mm; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800;
                  font-size: 4mm; display: flex; align-items: center; justify-content: center; }
   .fpoint h3 { font-size: 3.8mm; line-height: 1.2; font-weight: 800; color: #fff; }
-  .fpoint p { margin-top: 1mm; font-size: 3.05mm; line-height: 1.45; color: #c9d6e6; }
+  .fpoint p { margin-top: 1mm; font-size: 3.05mm; line-height: 1.45; color: #d8d8d8; }
   .fpoint p b { color: var(--orange2); }
   .fstats { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .3mm solid rgba(255,255,255,.15); padding-top: 3.5mm; }
   .fstats .n { display: block; font-size: 6.4mm; font-weight: 800; color: var(--orange2); line-height: 1; }
-  .fstats .t { display: block; margin-top: 1mm; font-size: 2.5mm; line-height: 1.3; color: #c9d6e6; padding-right: 2mm; }
+  .fstats .t { display: block; margin-top: 1mm; font-size: 2.5mm; line-height: 1.3; color: #d8d8d8; padding-right: 2mm; }
   .role { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
   .role p { margin-top: 1.5mm; font-size: 3.1mm; line-height: 1.45; color: var(--muted); }
   .chips { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1.4mm; }
@@ -67,7 +67,7 @@
   /* Back */
   .back-top { padding: 10mm 13mm 0; }
   .caps { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-  .cap { background: #fff; border-radius: 2.5mm; padding: 3.5mm 4mm; border-top: .9mm solid var(--orange); box-shadow: 0 .8mm 2.5mm rgba(11,26,46,.07); }
+  .cap { background: #fff; border-radius: 2.5mm; padding: 3.5mm 4mm; border-top: .9mm solid var(--orange); box-shadow: 0 .8mm 2.5mm rgba(11,13,18,.07); }
   .cap.t { border-top-color: var(--teal); }
   .cap h3 { font-size: 3.6mm; color: var(--navy); font-weight: 800; }
   .cap p { margin-top: 1.2mm; font-size: 2.85mm; line-height: 1.42; color: var(--muted); }
@@ -119,7 +119,7 @@
     <div class="visual">
       <div class="shot"><img src="../media/sim.jpg" alt="Four simulated cars at an intersection in Gazebo"><span class="label">Simulation · Gazebo</span></div>
       <div class="bridge"><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></div><p>Same<br>API</p></div>
-      <div class="shot real"><video src="../media/real-robots.mp4" poster="../media/real.jpg" autoplay muted loop playsinline style="height:38mm" aria-label="Scaled robot cars driving on the lab's test track (no sound)"></video><span class="label">Real robots · in the lab</span></div>
+      <div class="shot real"><video src="../media/r4-overlay-side.mp4" poster="../media/real.jpg" autoplay muted loop playsinline style="height:38mm" aria-label="Scaled robot cars driving on the lab's test track (no sound)"></video><span class="label">Real robots · distributed (solid), centralised (ghosts)</span></div>
     </div>
   </section>
 
@@ -133,7 +133,7 @@
         robot moved. A person approves each real run and compares the measured results. AI coding tools alone can't check
         robot code against reality: RobiL closes that loop.</p></div></div>
       <div class="fpoint"><div class="num">2</div><div><h3>Human control through recorded rules</h3>
-        <p>With our AI-assisted method, written and versioned roles and rules keep about 60 AI sessions consistent and
+        <p>Our RUP-based agentic-AI framework: written and versioned roles and rules keep about 60 AI sessions consistent and
         auditable. They stop for a person at the risky points: real robots, publishing, deletions and rule changes. A person
         approves every rule change at a weekly review.</p></div></div>
       <div class="fpoint"><div class="num">3</div><div><h3>Knowledge that outlives the code</h3>
@@ -169,7 +169,7 @@
     <div class="caps">
       <div class="cap"><h3>Single- and multi-agent algorithms</h3><p>Develop and deploy single-robot, centralised and
         <b>distributed multi-robot</b> controllers, e.g. distributed MPC with robots sharing plans over V2V. Shown: four cars at
-        an intersection, in simulation.</p></div>
+        one intersection, in simulation and on real robots.</p></div>
       <div class="cap t"><h3>One API for robots and simulators</h3><p>Every robot, simulated or real, has the same
         <b>/robil/&lt;robot&gt;/</b> topics, so the algorithm stays the same in simulation and on the real robot (nanocar,
         QCar, JetBot).</p></div>
@@ -189,15 +189,16 @@
   <section class="two">
     <div><div class="kicker">A process for the AI era</div>
       <h2 style="font-size:5mm">Decide, prototype, record</h2>
+      <div style="margin-top:3mm"><div style="display:flex;gap:0.93mm;align-items:stretch"><div style="flex:9;text-align:center;font-weight:800;font-size:2.05mm;padding:1.36mm 0;border-radius:0.93mm;background:transparent;color:#0b0d12;border:.3mm solid #f26b1d">Inception</div><div style="flex:37;text-align:center;font-weight:800;font-size:2.85mm;padding:1.36mm 0;border-radius:0.93mm;background:#f26b1d;color:#0b0d12">Elaboration</div><div style="flex:40;text-align:center;font-weight:800;font-size:2.85mm;padding:1.36mm 0;border-radius:0.93mm;background:#f26b1d;color:#0b0d12">Construction</div><div style="flex:14;text-align:center;font-weight:800;font-size:2.05mm;padding:1.36mm 0;border-radius:0.93mm;background:transparent;color:#0b0d12;border:.3mm solid #f26b1d">Transition</div></div></div>
       <div class="steps">
-        <div class="step"><div class="ph">Inception</div><p>Short: the problem, the users and the first requirements.</p></div>
-        <div class="step fat"><div class="ph">Elaboration</div><p>The longest phase: an executable architecture, with
+        <div class="step"><div class="ph">Inception</div><p>Thin: the problem, the users and the first requirements.</p></div>
+        <div class="step fat"><div class="ph">Elaboration</div><p>Fat: the requirements and an executable architecture, with
           prototypes on real hardware, before the bulk of the code.</p></div>
-        <div class="step"><div class="ph">Construction</div><p>In the same AI sessions as Elaboration, past one architecture
-          gate: a baseline tag plus the recorded architecture decisions.</p></div>
+        <div class="step fat"><div class="ph">Construction</div><p>Fat: AI agents code and test in simulation, in the same sessions
+          as Elaboration, past one architecture gate (a baseline tag plus the recorded decisions).</p></div>
         <div class="step"><div class="ph">Transition</div><p>Careful: real robots, real users, measured results.</p></div>
       </div>
-      <p style="margin-top:1.5mm;font-size:2.5mm;color:#7a8594">Phases from the Rational Unified Process (RUP).</p>
+      <p style="margin-top:1.5mm;font-size:2.5mm;color:#7a8594">Phases from the Rational Unified Process (RUP), drawn to effort: a thin inception, fat elaboration and construction.</p>
     </div>
   </section>
 
@@ -221,6 +222,26 @@
   <section class="videos" style="padding:5.50mm 13.20mm 6.60mm;background:#fff">
     <div class="kicker">Videos</div>
     <h2 style="margin-bottom:2.75mm">See it run</h2>
+    
+    <h3 style="margin:1.10mm 0 1.10mm;font-size:3.85mm">Centralised or distributed? The same robots, both ways</h3>
+    <p style="font-size:2.64mm;color:#334;margin:0 0 2.20mm;max-width:181.50mm">Scenario R4 on the lab's track: cars 1 and 2 go
+      straight, car 3 turns left, car 4 turns right. <b>Solid:</b> distributed MPC, each car plans its own path and negotiates
+      with the others over V2V (ADMM). <b style="color:#1aa3c8">Cyan ghosts:</b> centralised, one plan computed for all cars.
+      Same robots, same track, same start positions.</p>
+    <div style="display:grid;grid-template-columns:1fr;gap:4.40mm;margin-bottom:4.40mm">
+      <figure style="margin:0">
+        <video src="../media/r4-overlay-side.mp4" poster="../media/r4-overlay-side-still.jpg" autoplay muted loop playsinline controls
+          style="width:100%;display:block;border-radius:1.65mm;box-shadow:0 1mm 4mm rgba(11,26,46,.15);background:#000"
+          aria-label="Real robots, scenario R4: distributed run solid, centralised run as cyan ghosts (side view)"></video>
+        <figcaption style="font-size:2.42mm;color:#556273;margin-top:1.10mm">Side view</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video src="../media/r4-overlay.mp4" poster="../media/r4-overlay-still.jpg" autoplay muted loop playsinline controls
+          style="width:100%;display:block;border-radius:1.65mm;box-shadow:0 1mm 4mm rgba(11,26,46,.15);background:#000"
+          aria-label="Real robots, scenario R4: distributed run solid, centralised run as cyan ghosts (top view)"></video>
+        <figcaption style="font-size:2.42mm;color:#556273;margin-top:1.10mm">Top view</figcaption>
+      </figure>
+    </div>
     <div style="display:grid;grid-template-columns:1fr;gap:4.40mm">
       <figure style="margin:0">
         <iframe src="https://armo1354.github.io/robil-demo/" title="Animated explainer: deploying and running a ROS application with RobiL"

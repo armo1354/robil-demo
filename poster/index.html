@@ -6,8 +6,8 @@
 <style>
   @page { size: 420mm 594mm; margin: 0; }
   :root {
-    --navy: #0b1a2e; --navy2: #12263f; --ink: #1b2533; --muted: #5b6878;
-    --orange: #f26b1d; --orange2: #ff9a3c; --teal: #18b8a6; --paper: #f6f4ef;
+    --navy: #0b0d12; --navy2: #1b1e25; --ink: #1b2533; --muted: #5b6878;
+    --orange: #f26b1d; --orange2: #ff9a3c; --teal: #16181d; --paper: #f6f4ef;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 420mm; height: 594mm; }
@@ -16,20 +16,20 @@
   .poster { width: 420mm; height: 594mm; position: relative; overflow: hidden; display: flex; flex-direction: column; }
 
   /* Hero */
-  .hero { background: radial-gradient(140% 90% at 85% 0%, #1d3b63 0%, var(--navy) 55%); color: #fff;
+  .hero { background: radial-gradient(140% 90% at 85% 0%, #2e2a27 0%, var(--navy) 55%); color: #fff;
           padding: 16mm 24mm 0; position: relative; }
   .topline { display: flex; justify-content: space-between; align-items: center; font-size: 5.2mm;
-             letter-spacing: .35mm; text-transform: uppercase; color: #9fb3cc; }
+             letter-spacing: .35mm; text-transform: uppercase; color: #b4b4b4; }
   .topline b { color: #fff; }
   .topline b, .topline .web { text-transform: none; letter-spacing: .1mm; }
   .topline .web { color: var(--orange2); font-weight: 700; }
   .brand { margin-top: 9mm; display: flex; align-items: baseline; gap: 8mm; }
   .brand h1 { font-size: 34mm; line-height: .9; font-weight: 800; letter-spacing: -1.5mm; }
   .brand h1 span { color: var(--orange); }
-  .brand .sub { font-size: 9mm; font-weight: 300; color: #c9d6e6; letter-spacing: .3mm; }
+  .brand .sub { font-size: 9mm; font-weight: 300; color: #d8d8d8; letter-spacing: .3mm; }
   .tagline { margin-top: 6mm; font-size: 13mm; line-height: 1.12; font-weight: 700; max-width: 360mm; }
   .tagline em { font-style: normal; color: var(--orange2); }
-  .lede { margin-top: 4mm; font-size: 6.6mm; line-height: 1.45; color: #c9d6e6; max-width: 330mm; }
+  .lede { margin-top: 4mm; font-size: 6.6mm; line-height: 1.45; color: #d8d8d8; max-width: 330mm; }
 
   .visual { margin-top: 8mm; display: grid; grid-template-columns: 1fr 34mm 1fr; align-items: center;
             gap: 0; position: relative; z-index: 2; margin-bottom: -30mm; }
@@ -37,10 +37,10 @@
           position: relative; border: .8mm solid rgba(255,255,255,.12); }
   .shot img { display: block; width: 100%; height: 58mm; object-fit: cover; }
   .shot.sim img { background: #fff; }
-  .shot .label { position: absolute; left: 4mm; top: 4mm; background: rgba(11,26,46,.85); color: #fff;
+  .shot .label { position: absolute; left: 4mm; top: 4mm; background: rgba(11,13,18,.85); color: #fff;
                  font-size: 4.8mm; font-weight: 700; padding: 1.6mm 3.6mm; border-radius: 2mm;
                  letter-spacing: .3mm; text-transform: uppercase; }
-  .shot.real .label { background: var(--orange); }
+  .shot.real .label { background: var(--orange); top: auto; bottom: 4mm; }
   .bridge { text-align: center; color: #fff; }
   .bridge .arrow { width: 24mm; height: 24mm; margin: 0 auto; border-radius: 50%; background: var(--orange);
                    display: flex; align-items: center; justify-content: center;
@@ -54,8 +54,8 @@
   .kicker { font-size: 5mm; font-weight: 800; letter-spacing: .6mm; text-transform: uppercase; color: var(--orange); }
   h2 { font-size: 9.5mm; line-height: 1.1; font-weight: 800; margin-top: 2.5mm; color: var(--navy); }
 
-  .cards { margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-  .card { background: #fff; border-radius: 5mm; padding: 6mm 7mm; box-shadow: 0 1.5mm 5mm rgba(11,26,46,.08);
+  .cards { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { background: #fff; border-radius: 5mm; padding: 4.2mm 7mm; box-shadow: 0 1.5mm 5mm rgba(11,13,18,.08);
           border-top: 1.6mm solid var(--orange); display: grid; grid-template-columns: 17mm 1fr; gap: 6mm; }
   .card.t { border-top-color: var(--teal); }
   .dev { display: inline-block; font-size: 3.7mm; font-weight: 700; color: #8a4b12; background: #fde6d3; border-radius: 1.5mm; padding: 0.2mm 1.8mm; white-space: nowrap; }
@@ -67,7 +67,7 @@
   .card p b { color: var(--ink); font-weight: 700; }
 
   .monitor { margin-top: 7mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 10mm; align-items: center; }
-  .browser { border-radius: 4mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(11,26,46,.2); background: #fff;
+  .browser { border-radius: 4mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(11,13,18,.2); background: #fff;
              border: .5mm solid #d9dde3; }
   .browser .bar { height: 7mm; background: #e9ecf0; display: flex; align-items: center; gap: 1.6mm; padding-left: 3mm; }
   .browser .bar i { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #c4cad2; display: block; }
@@ -86,7 +86,7 @@
   .stat:last-child { border-right: 0; }
   .stat .n { font-size: 11mm; font-weight: 800; line-height: 1; color: var(--orange2); }
   .stat .n small { font-size: 7mm; }
-  .stat .t { margin-top: 2.6mm; font-size: 4.5mm; line-height: 1.35; color: #c9d6e6; }
+  .stat .t { margin-top: 2.6mm; font-size: 4.5mm; line-height: 1.35; color: #d8d8d8; }
 
   .audiences { margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7mm; }
   .aud { border-left: 1.4mm solid var(--orange); padding: 1mm 0 1mm 5mm; }
@@ -102,17 +102,17 @@
   .ai .big .n { font-size: 12mm; font-weight: 800; color: var(--orange); line-height: 1; }
   .ai .big .t { font-size: 4.2mm; color: var(--muted); margin-top: 1.5mm; }
 
-  .feat { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%); border-radius: 6mm; padding: 8mm 9mm 7mm;
-          color: #fff; margin-bottom: 8mm; border-left: 2.4mm solid var(--orange); }
+  .feat { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%); border-radius: 6mm; padding: 6mm 9mm 5mm;
+          color: #fff; margin-bottom: 5mm; border-left: 2.4mm solid var(--orange); }
   .kicker.light { color: var(--orange2); } h2.light { color: #fff; }
   .fcols { margin-top: 5mm; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 7mm; }
   .fcols h3 { font-size: 5.8mm; line-height: 1.2; color: #fff; font-weight: 800; }
-  .fcols p { margin-top: 2mm; font-size: 4.5mm; line-height: 1.42; color: #c9d6e6; }
+  .fcols p { margin-top: 2mm; font-size: 4.5mm; line-height: 1.42; color: #d8d8d8; }
   .fcols p b { color: var(--orange2); }
-  .fstats { margin-top: 6mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .4mm solid rgba(255,255,255,.15); padding-top: 4.5mm; }
+  .fstats { margin-top: 4mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .4mm solid rgba(255,255,255,.15); padding-top: 3.5mm; }
   .fstats div { padding-right: 4mm; }
   .fstats .n { display: block; font-size: 11mm; font-weight: 800; color: var(--orange2); line-height: 1; }
-  .fstats .t { display: block; margin-top: 1.6mm; font-size: 4.1mm; line-height: 1.3; color: #c9d6e6; }
+  .fstats .t { display: block; margin-top: 1.6mm; font-size: 4.1mm; line-height: 1.3; color: #d8d8d8; }
   /* Footer CTA */
   .cta { margin-top: auto; background: var(--orange); color: #fff; padding: 8mm 24mm; display: grid;
          grid-template-columns: 1fr auto auto auto; gap: 10mm; align-items: center; }
@@ -124,7 +124,7 @@
   .qr span { display: block; margin-top: 1.6mm; font-size: 3.9mm; font-weight: 800; color: var(--navy);
              text-transform: uppercase; letter-spacing: .2mm; }
   .cta p.small { font-size: 3.6mm; margin-top: 3mm; color: #ffe1cc; }
-  .fine { background: var(--navy); color: #8ea2bb; font-size: 3.6mm; padding: 3.6mm 24mm;
+  .fine { background: var(--navy); color: #9a9a9a; font-size: 3.6mm; padding: 3.6mm 24mm;
           display: flex; justify-content: space-between; }
 </style>
 
@@ -154,7 +154,7 @@
         <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></div>
         <p>Same<br>API</p>
       </div>
-      <div class="shot real"><video src="../media/real-robots.mp4" poster="../media/real.jpg" autoplay muted loop playsinline style="height:58mm" aria-label="Scaled robot cars driving on the lab's test track (no sound)"></video><span class="label">Real robots · in the lab</span></div>
+      <div class="shot real"><video src="../media/r4-overlay-side.mp4" poster="../media/real.jpg" autoplay muted loop playsinline style="height:58mm" aria-label="Scaled robot cars driving on the lab's test track (no sound)"></video><span class="label">Real robots · distributed (solid) and centralised (ghosts)</span></div>
     </div>
   </section>
 
@@ -166,11 +166,15 @@
         <div><h3>AI iterates in simulation, people approve the real runs</h3>
           <p>The same code and configuration run in simulation and on the robots, so AI agents test at scale (34 simulated runs of 4 scenarios in a day, before any robot moved). A person approves each real run and compares the results. AI coding tools alone can't check robot code against reality: RobiL closes that loop.</p></div>
         <div><h3>Human control through recorded rules</h3>
-          <p>With our AI-assisted method, written and versioned roles and rules keep many AI sessions consistent and
+          <p>Our agentic-AI framework follows the <b>Rational Unified Process (RUP)</b>: written and versioned roles and rules keep many AI sessions consistent and
           auditable. They stop for a person at the risky points: real robots, publishing, deletions and rule changes.</p></div>
         <div><h3>Knowledge that outlives the code</h3>
           <p>Requirements, design decisions and bug history are recorded beside the code. That is why an estimated
           <b>80&ndash;88%</b> of RobiL's ROS 1 code carries over to ROS 2.</p></div>
+      </div>
+      <div style="margin-top:4mm">
+        <div style="font-size:4.1mm;color:#d8d8d8;margin-bottom:2mm"><b style="color:#ff9a3c">RUP phases, drawn to effort:</b> a thin inception, then most of the work in elaboration (requirements, architecture) and construction (AI agents code and test).</div>
+        <div style="display:flex;gap:1.50mm;align-items:stretch"><div style="flex:9;text-align:center;font-weight:800;font-size:3.30mm;padding:2.20mm 0;border-radius:1.50mm;background:transparent;color:#fff;border:.3mm solid #f26b1d">Inception</div><div style="flex:37;text-align:center;font-weight:800;font-size:4.60mm;padding:2.20mm 0;border-radius:1.50mm;background:#f26b1d;color:#0b0d12">Elaboration</div><div style="flex:40;text-align:center;font-weight:800;font-size:4.60mm;padding:2.20mm 0;border-radius:1.50mm;background:#f26b1d;color:#0b0d12">Construction</div><div style="flex:14;text-align:center;font-weight:800;font-size:3.30mm;padding:2.20mm 0;border-radius:1.50mm;background:transparent;color:#fff;border:.3mm solid #f26b1d">Transition</div></div>
       </div>
       <div class="fstats">
         <div><span class="n">236k</span><span class="t">lines of code written with AI in 8 weeks</span></div>
@@ -186,7 +190,7 @@
     <div class="cards">
       <div class="card o">
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M8 15.5l2.8-7.2M16 15.5l-2.8-7.2M8.5 17h7"/></svg></div>
-        <div><h3>Single- and multi-agent algorithms</h3><p>Develop and deploy single-robot, centralised and <b>distributed multi-robot</b> controllers, e.g. distributed MPC with robots sharing plans over V2V. Shown: four cars crossing an intersection, in simulation.</p></div>
+        <div><h3>Single- and multi-agent algorithms</h3><p>Develop and deploy single-robot, centralised and <b>distributed multi-robot</b> controllers, e.g. distributed MPC with robots sharing plans over V2V. Shown: four cars at one intersection, in simulation and on real robots.</p></div>
       </div>
       <div class="card t">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4H5v16h3M16 4h3v16h-3"/><path d="M9 12h6"/></svg></div>
@@ -218,6 +222,26 @@
   <section class="videos" style="padding:10.00mm 24.00mm 12.00mm;background:#fff">
     <div class="kicker">Videos</div>
     <h2 style="margin-bottom:5.00mm">See it run</h2>
+    
+    <h3 style="margin:2.00mm 0 2.00mm;font-size:7.00mm">Centralised or distributed? The same robots, both ways</h3>
+    <p style="font-size:4.80mm;color:#334;margin:0 0 4.00mm;max-width:330.00mm">Scenario R4 on the lab's track: cars 1 and 2 go
+      straight, car 3 turns left, car 4 turns right. <b>Solid:</b> distributed MPC, each car plans its own path and negotiates
+      with the others over V2V (ADMM). <b style="color:#1aa3c8">Cyan ghosts:</b> centralised, one plan computed for all cars.
+      Same robots, same track, same start positions.</p>
+    <div style="display:grid;grid-template-columns:1.78fr 1fr;gap:8.00mm;margin-bottom:8.00mm">
+      <figure style="margin:0">
+        <video src="../media/r4-overlay-side.mp4" poster="../media/r4-overlay-side-still.jpg" autoplay muted loop playsinline controls
+          style="width:100%;display:block;border-radius:3.00mm;box-shadow:0 1mm 4mm rgba(11,26,46,.15);background:#000"
+          aria-label="Real robots, scenario R4: distributed run solid, centralised run as cyan ghosts (side view)"></video>
+        <figcaption style="font-size:4.40mm;color:#556273;margin-top:2.00mm">Side view</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video src="../media/r4-overlay.mp4" poster="../media/r4-overlay-still.jpg" autoplay muted loop playsinline controls
+          style="width:100%;display:block;border-radius:3.00mm;box-shadow:0 1mm 4mm rgba(11,26,46,.15);background:#000"
+          aria-label="Real robots, scenario R4: distributed run solid, centralised run as cyan ghosts (top view)"></video>
+        <figcaption style="font-size:4.40mm;color:#556273;margin-top:2.00mm">Top view</figcaption>
+      </figure>
+    </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8.00mm">
       <figure style="margin:0">
         <iframe src="https://armo1354.github.io/robil-demo/" title="Animated explainer: deploying and running a ROS application with RobiL"
